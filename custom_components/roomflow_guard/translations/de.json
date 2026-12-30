@@ -1,0 +1,160 @@
+{
+  "title": "RoomFlow Guard",
+  "config": {
+    "step": {
+      "user": {
+        "title": "RoomFlow Guard",
+        "description": "Räume, Sensoren und Gruppen werden aus Home Assistant vorgeschlagen. RoomFlow Guard startet im Probelauf: Es protokolliert nur, was es tun würde."
+      }
+    },
+    "abort": {
+      "already_configured": "RoomFlow Guard ist bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "alarm_control_panel": {
+      "house": {
+        "name": "Haus"
+      }
+    },
+    "binary_sensor": {
+      "alarm_active": {
+        "name": "Alarm aktiv"
+      },
+      "openings": {
+        "name": "Türen und Fenster"
+      },
+      "sensor_problem": {
+        "name": "Sensorstörung"
+      }
+    },
+    "button": {
+      "panic": {
+        "name": "Notruf"
+      },
+      "acknowledge": {
+        "name": "Ich kümmere mich"
+      }
+    },
+    "event": {
+      "guard_event": {
+        "name": "Ereignis",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "arming": "Wird scharf",
+              "armed": "Scharf",
+              "disarmed": "Entschärft",
+              "arm_failed": "Schärfen fehlgeschlagen",
+              "notice": "Hinweis",
+              "prealarm": "Voralarm",
+              "alarm": "Alarm",
+              "step": "Schritt einer Alarmkette",
+              "acknowledged": "Jemand kümmert sich",
+              "all_clear": "Entwarnung",
+              "wrong_code": "Falscher Code",
+              "locked_out": "Codeeingabe gesperrt",
+              "door_opened": "Tür geöffnet",
+              "door_left_open": "Tür noch offen",
+              "technical": "Störung"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Hausmodus"
+      }
+    },
+    "sensor": {
+      "last_alarm": {
+        "name": "Letzter Alarm"
+      }
+    }
+  },
+  "services": {
+    "set_mode": {
+      "name": "Modus setzen",
+      "description": "Schaltet das Haus, eine Gruppe oder einen Raum in einen Modus.",
+      "fields": {
+        "mode": {
+          "name": "Modus",
+          "description": "Name oder ID des Modus."
+        },
+        "scope": {
+          "name": "Bereich",
+          "description": "house für das ganze Haus, group:ID für eine Gruppe oder room:ID für einen Raum."
+        },
+        "code": {
+          "name": "Code",
+          "description": "Code einer berechtigten Person."
+        },
+        "force": {
+          "name": "Offene überbrücken",
+          "description": "Schärft trotz offener Türen und Fenster und überbrückt diese."
+        },
+        "skip_delay": {
+          "name": "Ohne Verzögerung",
+          "description": "Schärft sofort statt nach der Ausgangsverzögerung."
+        }
+      }
+    },
+    "disarm": {
+      "name": "Entschärfen",
+      "description": "Entschärft das Haus, eine Gruppe oder einen Raum.",
+      "fields": {
+        "scope": {
+          "name": "Bereich",
+          "description": "house für das ganze Haus, group:ID für eine Gruppe oder room:ID für einen Raum."
+        },
+        "code": {
+          "name": "Code",
+          "description": "Code einer berechtigten Person."
+        }
+      }
+    },
+    "enter_code": {
+      "name": "Code eingeben",
+      "description": "Führt alles aus, was der Code gerade erlaubt, zum Beispiel für ein Codefeld an der Tür.",
+      "fields": {
+        "code": {
+          "name": "Code",
+          "description": "Code einer berechtigten Person."
+        }
+      }
+    },
+    "acknowledge": {
+      "name": "Alarm quittieren",
+      "description": "Stoppt die Eskalation. Rauch- und Wasseralarm verstummen auch ohne Code.",
+      "fields": {
+        "code": {
+          "name": "Code",
+          "description": "Code einer berechtigten Person."
+        }
+      }
+    },
+    "panic": {
+      "name": "Notruf auslösen",
+      "description": "Löst sofort die Notrufkette aus."
+    },
+    "skip_delay": {
+      "name": "Verzögerung überspringen",
+      "description": "Beendet eine laufende Ausgangsverzögerung."
+    },
+    "open_door": {
+      "name": "Tür öffnen",
+      "description": "Öffnet einen eingerichteten Zugang und entschärft dessen Gruppen vorübergehend.",
+      "fields": {
+        "door": {
+          "name": "Zugang",
+          "description": "ID des Zugangs aus dem Panel."
+        },
+        "code": {
+          "name": "Code",
+          "description": "Code einer berechtigten Person."
+        }
+      }
+    }
+  }
+}

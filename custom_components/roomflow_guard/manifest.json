@@ -1,0 +1,14 @@
+{
+  "domain": "roomflow_guard",
+  "name": "RoomFlow Guard",
+  "after_dependencies": ["camera", "media_source", "mobile_app", "notify", "scene", "siren", "tts"],
+  "codeowners": ["@Nero8Eye"],
+  "config_flow": true,
+  "dependencies": ["http", "frontend", "panel_custom"],
+  "documentation": "https://github.com/Nero8Eye/roomflow-guard",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Nero8Eye/roomflow-guard/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

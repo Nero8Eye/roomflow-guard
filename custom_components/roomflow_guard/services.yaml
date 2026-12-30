@@ -1,0 +1,61 @@
+set_mode:
+  fields:
+    mode:
+      required: true
+      example: Ferien
+      selector:
+        text:
+    scope:
+      default: house
+      example: group:group_1
+      selector:
+        text:
+    code:
+      selector:
+        text:
+          type: password
+    force:
+      default: false
+      selector:
+        boolean:
+    skip_delay:
+      default: false
+      selector:
+        boolean:
+disarm:
+  fields:
+    scope:
+      default: house
+      example: group:group_1
+      selector:
+        text:
+    code:
+      selector:
+        text:
+          type: password
+enter_code:
+  fields:
+    code:
+      required: true
+      selector:
+        text:
+          type: password
+acknowledge:
+  fields:
+    code:
+      selector:
+        text:
+          type: password
+panic:
+skip_delay:
+open_door:
+  fields:
+    door:
+      required: true
+      example: door_1
+      selector:
+        text:
+    code:
+      selector:
+        text:
+          type: password

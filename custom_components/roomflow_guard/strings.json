@@ -1,0 +1,160 @@
+{
+  "title": "RoomFlow Guard",
+  "config": {
+    "step": {
+      "user": {
+        "title": "RoomFlow Guard",
+        "description": "Rooms, sensors and groups are suggested from Home Assistant. RoomFlow Guard starts as a trial run: it only records what it would do."
+      }
+    },
+    "abort": {
+      "already_configured": "RoomFlow Guard is already set up."
+    }
+  },
+  "entity": {
+    "alarm_control_panel": {
+      "house": {
+        "name": "House"
+      }
+    },
+    "binary_sensor": {
+      "alarm_active": {
+        "name": "Alarm active"
+      },
+      "openings": {
+        "name": "Doors and windows"
+      },
+      "sensor_problem": {
+        "name": "Sensor problem"
+      }
+    },
+    "button": {
+      "panic": {
+        "name": "Panic"
+      },
+      "acknowledge": {
+        "name": "I'm on it"
+      }
+    },
+    "event": {
+      "guard_event": {
+        "name": "Event",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "arming": "Arming",
+              "armed": "Armed",
+              "disarmed": "Disarmed",
+              "arm_failed": "Arming failed",
+              "notice": "Notice",
+              "prealarm": "Entry warning",
+              "alarm": "Alarm",
+              "step": "Step of an alarm chain",
+              "acknowledged": "Acknowledged",
+              "all_clear": "All clear",
+              "wrong_code": "Wrong code",
+              "locked_out": "Code entry locked",
+              "door_opened": "Door opened",
+              "door_left_open": "Door left open",
+              "technical": "Fault"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "House mode"
+      }
+    },
+    "sensor": {
+      "last_alarm": {
+        "name": "Last alarm"
+      }
+    }
+  },
+  "services": {
+    "set_mode": {
+      "name": "Set mode",
+      "description": "Switches the house, a group or a room to a mode.",
+      "fields": {
+        "mode": {
+          "name": "Mode",
+          "description": "Name or ID of the mode."
+        },
+        "scope": {
+          "name": "Scope",
+          "description": "house for the whole house, group:ID for a group or room:ID for a room."
+        },
+        "code": {
+          "name": "Code",
+          "description": "Code of an authorized person."
+        },
+        "force": {
+          "name": "Bypass open sensors",
+          "description": "Arms despite open doors and windows and bypasses them."
+        },
+        "skip_delay": {
+          "name": "Skip delay",
+          "description": "Arms at once instead of after the exit delay."
+        }
+      }
+    },
+    "disarm": {
+      "name": "Disarm",
+      "description": "Disarms the house, a group or a room.",
+      "fields": {
+        "scope": {
+          "name": "Scope",
+          "description": "house for the whole house, group:ID for a group or room:ID for a room."
+        },
+        "code": {
+          "name": "Code",
+          "description": "Code of an authorized person."
+        }
+      }
+    },
+    "enter_code": {
+      "name": "Enter code",
+      "description": "Does everything the code allows right now, for example for a keypad at the door.",
+      "fields": {
+        "code": {
+          "name": "Code",
+          "description": "Code of an authorized person."
+        }
+      }
+    },
+    "acknowledge": {
+      "name": "Acknowledge",
+      "description": "Stops the escalation. Smoke and water alarms fall silent even without a code.",
+      "fields": {
+        "code": {
+          "name": "Code",
+          "description": "Code of an authorized person."
+        }
+      }
+    },
+    "panic": {
+      "name": "Raise panic alarm",
+      "description": "Starts the panic chain at once."
+    },
+    "skip_delay": {
+      "name": "Skip delay",
+      "description": "Ends a running exit delay."
+    },
+    "open_door": {
+      "name": "Open door",
+      "description": "Opens a configured door and disarms its groups for a while.",
+      "fields": {
+        "door": {
+          "name": "Door",
+          "description": "ID of the door from the panel."
+        },
+        "code": {
+          "name": "Code",
+          "description": "Code of an authorized person."
+        }
+      }
+    }
+  }
+}
